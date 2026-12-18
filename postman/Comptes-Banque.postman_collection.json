@@ -1,0 +1,111 @@
+{
+  "info": {
+    "_postman_id": "a1b2c3d4-0001-4000-8000-000000000001",
+    "name": "AP N1 - Comptes Bancaires",
+    "description": "Collection Postman pour tester le microservice de gestion des comptes bancaires (REST, Data REST, GraphQL).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8081" },
+    { "key": "compteId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "REST - Lister les comptes",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/comptes" }
+    },
+    {
+      "name": "REST - Consulter un compte",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/comptes/{{compteId}}" }
+    },
+    {
+      "name": "REST - Rechercher par type",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/comptes/search?type=EPARGNE" }
+    },
+    {
+      "name": "REST - Creer un compte",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Status 201', () => pm.response.to.have.status(201));",
+              "const body = pm.response.json();",
+              "pm.collectionVariables.set('compteId', body.id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solde\": 12000.50,\n  \"type\": \"COURANT\"\n}"
+        },
+        "url": "{{baseUrl}}/api/comptes"
+      }
+    },
+    {
+      "name": "REST - Mettre a jour un compte",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"solde\": 20000,\n  \"type\": \"EPARGNE\"\n}"
+        },
+        "url": "{{baseUrl}}/api/comptes/{{compteId}}"
+      }
+    },
+    {
+      "name": "REST - Supprimer un compte",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/comptes/{{compteId}}" }
+    },
+    {
+      "name": "Data REST - Collection HAL",
+      "request": { "method": "GET", "url": "{{baseUrl}}/data-rest/comptes" }
+    },
+    {
+      "name": "Data REST - Projection p1",
+      "request": { "method": "GET", "url": "{{baseUrl}}/data-rest/comptes?projection=p1" }
+    },
+    {
+      "name": "Data REST - Projection p2",
+      "request": { "method": "GET", "url": "{{baseUrl}}/data-rest/comptes?projection=p2" }
+    },
+    {
+      "name": "Data REST - Recherche byType",
+      "request": { "method": "GET", "url": "{{baseUrl}}/data-rest/comptes/search/byType?type=COURANT" }
+    },
+    {
+      "name": "GraphQL - Lister les comptes",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"{ comptes { id solde type dateCreation } }\"\n}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "GraphQL - Ajouter un compte",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"query\": \"mutation { addCompte(input: {solde: 3300, type: COURANT}) { id solde type dateCreation } }\"\n}"
+        },
+        "url": "{{baseUrl}}/graphql"
+      }
+    },
+    {
+      "name": "Swagger - OpenAPI JSON",
+      "request": { "method": "GET", "url": "{{baseUrl}}/v3/api-docs" }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+### Lister tous les comptes
+GET http://localhost:8081/api/comptes
+
+### Consulter un compte
+GET http://localhost:8081/api/comptes/1
+
+### Rechercher par type
+GET http://localhost:8081/api/comptes/search?type=EPARGNE
+
+### Creer un compte
+POST http://localhost:8081/api/comptes
+Content-Type: application/json
+
+{
+  "solde": 12000.50,
+  "type": "COURANT"
+}
+
+### Mettre a jour un compte
+PUT http://localhost:8081/api/comptes/1
+Content-Type: application/json
+
+{
+  "solde": 20000,
+  "type": "EPARGNE"
+}
+
+### Supprimer un compte
+DELETE http://localhost:8081/api/comptes/1
+
+### ---- Spring Data REST (HAL) ----
+GET http://localhost:8081/data-rest/comptes
+
+### Projection p1 (id, solde, type)
+GET http://localhost:8081/data-rest/comptes?projection=p1
+
+### Projection p2 (detaillee)
+GET http://localhost:8081/data-rest/comptes?projection=p2
+
+### Recherche Spring Data REST par type
+GET http://localhost:8081/data-rest/comptes/search/byType?type=COURANT
+
+### ---- GraphQL ----
+POST http://localhost:8081/graphql
+Content-Type: application/json
+
+{
+  "query": "{ comptes { id solde type dateCreation } }"
+}
+
+### ---- Documentation ----
+GET http://localhost:8081/v3/api-docs
+GET http://localhost:8081/swagger-ui.html
+GET http://localhost:8081/graphiql
+GET http://localhost:8081/h2-console

@@ -1,0 +1,31 @@
+"""
+Schema GraphQL du microservice de gestion des comptes bancaires.
+"""
+type Query {
+    comptes: [Compte!]!
+    compteById(id: ID!): Compte
+    comptesByType(type: TypeCompte!): [Compte!]!
+}
+
+type Mutation {
+    addCompte(input: CompteInput!): Compte!
+    updateCompte(id: ID!, input: CompteInput!): Compte!
+    deleteCompte(id: ID!): Boolean!
+}
+
+enum TypeCompte {
+    COURANT
+    EPARGNE
+}
+
+type Compte {
+    id: ID!
+    solde: Float!
+    dateCreation: String!
+    type: TypeCompte!
+}
+
+input CompteInput {
+    solde: Float!
+    type: TypeCompte!
+}
